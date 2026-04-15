@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest:*)",
+      "Bash(cp:*)",
+      "Bash(npm install:*)",
+      "Bash(cp -r /tmp/invoice-creator-tmp/app /c/Code/Invoice-creator/)",
+      "Bash(cp /tmp/invoice-creator-tmp/eslint.config.mjs /c/Code/Invoice-creator/)",
+      "Bash(cp /tmp/invoice-creator-tmp/next.config.ts /c/Code/Invoice-creator/)",
+      "Bash(cp /tmp/invoice-creator-tmp/next-env.d.ts /c/Code/Invoice-creator/)",
+      "Bash(cp /tmp/invoice-creator-tmp/postcss.config.mjs /c/Code/Invoice-creator/)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s http://localhost:3000/api/dashboard)",
+      "Bash(curl -s http://localhost:3000/api/groups)",
+      "Bash(curl -s http://localhost:3000/api/settings)",
+      "Bash(pkill -f \"next dev\")",
+      "Bash(rm -f /c/Code/Invoice-creator/data/invoices.db)"
+    ]
+  }
+}

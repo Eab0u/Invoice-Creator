@@ -1,65 +1,131 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { formatCurrency } from "@/lib/types";
+import type { Invoice } from "@/lib/types";
+import StatusBadge from "@/components/StatusBadge";
+import { FolderOpen, FileText, DollarSign, TrendingUp } from "lucide-react";
+
+interface DashboardData {
+  totals: {
+    total_invoiced: number;
+    total_paid: number;
+    total_outstanding: number;
+    invoice_count: number;
+    group_count: number;
+  };
+  recent: Invoice[];
+}
+
+export default function DashboardPage() {
+  const [data, setData] = useState<DashboardData | null>(null);
+
+  useEffect(() => {
+    fetch("/api/dashboard")
+      .then((r) => r.json())
+      .then(setData);
+  }, []);
+
+  const currency = "USD";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+        <p className="text-gray-500 text-sm mt-1">Overview of all your invoices</p>
+      </div>
+
+      {/* Summary cards */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard
+          label="Total Invoiced"
+          value={data ? formatCurrency(data.totals.total_invoiced, currency) : "—"}
+          icon={<DollarSign size={20} className="text-indigo-500" />}
+          bg="bg-indigo-50"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <StatCard
+          label="Paid"
+          value={data ? formatCurrency(data.totals.total_paid, currency) : "—"}
+          icon={<TrendingUp size={20} className="text-green-500" />}
+          bg="bg-green-50"
+        />
+        <StatCard
+          label="Outstanding"
+          value={data ? formatCurrency(data.totals.total_outstanding, currency) : "—"}
+          icon={<FileText size={20} className="text-yellow-500" />}
+          bg="bg-yellow-50"
+        />
+        <StatCard
+          label="Groups"
+          value={data ? String(data.totals.group_count) : "—"}
+          icon={<FolderOpen size={20} className="text-blue-500" />}
+          bg="bg-blue-50"
+        />
+      </div>
+
+      {/* Recent invoices */}
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-lg font-semibold">Recent Invoices</h2>
+          <Link href="/groups" className="text-sm text-indigo-600 hover:underline">
+            View all groups →
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        {!data || data.recent.length === 0 ? (
+          <div className="bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-400">
+            <p>No invoices yet.</p>
+            <Link
+              href="/invoices/new"
+              className="mt-3 inline-block text-sm text-indigo-600 hover:underline"
+            >
+              Create your first invoice →
+            </Link>
+          </div>
+        ) : (
+          <div className="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
+            {data.recent.map((inv) => (
+              <Link
+                key={inv.id}
+                href={`/invoices/${inv.id}`}
+                className="flex items-center justify-between px-5 py-4 hover:bg-gray-50 transition-colors"
+              >
+                <div>
+                  <p className="font-medium text-sm">{inv.invoice_number}</p>
+                  <p className="text-xs text-gray-500">{inv.group_name}</p>
+                </div>
+                <div className="flex items-center gap-4">
+                  <StatusBadge status={inv.status} />
+                  <span className="text-sm font-semibold">
+                    {formatCurrency(inv.total_cents ?? 0, inv.currency)}
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function StatCard({
+  label,
+  value,
+  icon,
+  bg,
+}: {
+  label: string;
+  value: string;
+  icon: React.ReactNode;
+  bg: string;
+}) {
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 p-5">
+      <div className={`inline-flex p-2 rounded-lg ${bg} mb-3`}>{icon}</div>
+      <p className="text-2xl font-bold">{value}</p>
+      <p className="text-sm text-gray-500 mt-0.5">{label}</p>
     </div>
   );
 }

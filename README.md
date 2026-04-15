@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invoice Creator
+
+A local invoice management web app. Create invoices with line items, organise them into groups, and export them as PDFs — all running on your own machine with no cloud dependency.
+
+## Features
+
+- **Invoice groups** — organise invoices into named groups (e.g. by client or project)
+- **Line items** — each invoice supports multiple line items with quantity and unit price
+- **Status tracking** — draft, sent, paid, void
+- **PDF export** — download a formatted invoice PDF with your business info in the header
+- **Dashboard** — totals for invoiced, paid, and outstanding amounts
+- **Settings** — business name, address, email, default currency, invoice prefix
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) v18 or later
+- npm (comes with Node.js)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# 1. Clone the repo
+git clone https://github.com/your-username/invoice-creator.git
+cd invoice-creator
+
+# 2. Install dependencies
+npm install
+
+# 3. Start the dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The SQLite database is created automatically at `data/invoices.db` on first run. It is listed in `.gitignore` and stays on your machine.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage
 
-## Learn More
+1. Go to **Settings** and fill in your business name, address, and email — these appear on exported PDFs.
+2. Go to **Groups** and create a group (e.g. "Freelance 2026" or a client name).
+3. Open the group and click **New Invoice**.
+4. Add line items (description, quantity, unit price), set a status and dates, then save.
+5. On the invoice detail page, click **Export PDF** to preview and download the invoice.
 
-To learn more about Next.js, take a look at the following resources:
+## Data storage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All data is stored in a local SQLite file at `data/invoices.db`. To back up your invoices, copy that file. To move to a new machine, copy it to the same path after cloning.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Tech stack
 
-## Deploy on Vercel
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Database | SQLite via `better-sqlite3` |
+| Styling | Tailwind CSS |
+| PDF export | `@react-pdf/renderer` |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # Start dev server (localhost:3000)
+npm run build    # Production build
+npm run start    # Start production server
+```
