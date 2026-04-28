@@ -16,53 +16,14 @@ const styles = StyleSheet.create({
   page: {
     fontFamily: "Helvetica",
     fontSize: 10,
-    padding: 48,
+    padding: 40,
     color: "#111",
   },
-  // Cover page
-  coverPage: {
-    fontFamily: "Helvetica",
-    fontSize: 10,
-    padding: 48,
-    color: "#111",
-    justifyContent: "center",
-  },
-  coverTitle: {
-    fontSize: 28,
-    fontFamily: "Helvetica-Bold",
-    color: "#4f46e5",
-    marginBottom: 8,
-  },
-  coverGroupName: {
-    fontSize: 18,
-    fontFamily: "Helvetica-Bold",
-    color: "#1f2937",
-    marginBottom: 24,
-  },
-  coverMeta: {
-    fontSize: 10,
-    color: "#555",
-    lineHeight: 1.8,
-  },
-  coverDivider: {
-    borderBottomWidth: 2,
-    borderBottomColor: "#e5e7eb",
-    marginVertical: 24,
-  },
-  coverSummaryRow: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: "#f3f4f6",
-  },
-  coverSummaryLabel: { fontSize: 10, color: "#6b7280" },
-  coverSummaryValue: { fontSize: 10, fontFamily: "Helvetica-Bold" },
-  // Per-invoice header
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 24,
+    alignItems: "flex-start",
+    marginBottom: 16,
   },
   businessName: {
     fontSize: 16,
@@ -75,96 +36,131 @@ const styles = StyleSheet.create({
     color: "#555",
     lineHeight: 1.5,
   },
-  invoiceTitle: {
-    fontSize: 20,
+  groupName: {
+    fontSize: 18,
     fontFamily: "Helvetica-Bold",
     color: "#1f2937",
     textAlign: "right",
   },
-  invoiceMeta: {
+  groupSub: {
     fontSize: 9,
-    color: "#555",
-    textAlign: "right",
-    marginTop: 3,
-    lineHeight: 1.6,
-  },
-  statusBadge: {
-    marginTop: 4,
-    alignSelf: "flex-end",
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 4,
-    backgroundColor: "#e0e7ff",
-  },
-  statusText: {
-    fontSize: 9,
-    color: "#4338ca",
-    fontFamily: "Helvetica-Bold",
-    textTransform: "capitalize",
-  },
-  sectionTitle: {
-    fontSize: 9,
-    fontFamily: "Helvetica-Bold",
     color: "#6b7280",
-    textTransform: "uppercase",
-    letterSpacing: 1,
-    marginBottom: 6,
+    textAlign: "right",
+    marginTop: 2,
+  },
+  divider: {
     borderBottomWidth: 1,
     borderBottomColor: "#e5e7eb",
-    paddingBottom: 4,
+    marginBottom: 14,
   },
   tableHeader: {
     flexDirection: "row",
-    backgroundColor: "#f9fafb",
-    padding: "6 8",
+    backgroundColor: "#f3f4f6",
+    padding: "5 8",
     borderBottomWidth: 1,
-    borderBottomColor: "#e5e7eb",
+    borderBottomColor: "#d1d5db",
+  },
+  invoiceGroupHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    backgroundColor: "#eef2ff",
+    padding: "5 8",
+    marginTop: 10,
+  },
+  invoiceGroupLabel: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: 9,
+    color: "#3730a3",
+  },
+  invoiceGroupMeta: {
+    fontSize: 8,
+    color: "#6b7280",
   },
   tableRow: {
     flexDirection: "row",
-    padding: "6 8",
+    padding: "4 8",
     borderBottomWidth: 1,
     borderBottomColor: "#f3f4f6",
   },
-  colDesc: { flex: 3 },
-  colHours: { flex: 1, textAlign: "right" },
-  colPrice: { flex: 1.5, textAlign: "right" },
-  colSubtotal: { flex: 1.5, textAlign: "right" },
+  colInvoice: { flex: 1.2, fontSize: 8, color: "#9ca3af" },
+  colDesc: { flex: 3.5 },
+  colHours: { flex: 0.8, textAlign: "right" },
+  colPrice: { flex: 1.2, textAlign: "right" },
+  colSubtotal: { flex: 1.2, textAlign: "right" },
   headerText: {
     fontFamily: "Helvetica-Bold",
-    fontSize: 9,
+    fontSize: 8,
     color: "#6b7280",
   },
-  totalRow: {
+  invoiceTotalRow: {
     flexDirection: "row",
     justifyContent: "flex-end",
-    marginTop: 10,
-    marginBottom: 4,
+    padding: "4 8",
+    borderBottomWidth: 1,
+    borderBottomColor: "#e5e7eb",
   },
-  totalLabel: {
+  invoiceTotalLabel: {
+    fontSize: 9,
+    color: "#6b7280",
+    marginRight: 16,
+  },
+  invoiceTotalValue: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: 9,
+    color: "#374151",
+    width: 70,
+    textAlign: "right",
+  },
+  grandTotalRow: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    marginTop: 12,
+    paddingTop: 8,
+    borderTopWidth: 2,
+    borderTopColor: "#4f46e5",
+  },
+  grandTotalLabel: {
     fontFamily: "Helvetica-Bold",
     fontSize: 11,
-    marginRight: 24,
+    marginRight: 16,
   },
-  totalValue: {
+  grandTotalValue: {
     fontFamily: "Helvetica-Bold",
     fontSize: 14,
     color: "#4f46e5",
+    width: 80,
+    textAlign: "right",
   },
-  notes: {
-    fontSize: 9,
-    color: "#555",
-    lineHeight: 1.6,
-    marginTop: 8,
+  summaryBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    backgroundColor: "#f9fafb",
+    padding: "6 10",
+    borderRadius: 4,
+    marginBottom: 14,
+  },
+  summaryItem: {
+    alignItems: "center",
+  },
+  summaryLabel: {
+    fontSize: 8,
+    color: "#6b7280",
+    marginBottom: 2,
+  },
+  summaryValue: {
+    fontFamily: "Helvetica-Bold",
+    fontSize: 10,
+    color: "#111",
   },
   footer: {
     position: "absolute",
-    bottom: 32,
-    left: 48,
-    right: 48,
+    bottom: 28,
+    left: 40,
+    right: 40,
     borderTopWidth: 1,
     borderTopColor: "#e5e7eb",
-    paddingTop: 8,
+    paddingTop: 6,
     flexDirection: "row",
     justifyContent: "space-between",
   },
@@ -191,110 +187,98 @@ function GroupDocument({
 
   return (
     <Document>
-      {/* Cover / summary page */}
-      <Page size="A4" style={styles.coverPage}>
-        <Text style={styles.coverTitle}>{settings.business_name || "Invoice Summary"}</Text>
-        <Text style={styles.coverGroupName}>{group.name}</Text>
-        {settings.business_address ? (
-          <Text style={styles.businessDetail}>{settings.business_address}</Text>
-        ) : null}
-        {settings.business_email ? (
-          <Text style={styles.businessDetail}>{settings.business_email}</Text>
-        ) : null}
-
-        <View style={styles.coverDivider} />
-
-        <View style={styles.coverSummaryRow}>
-          <Text style={styles.coverSummaryLabel}>Total Invoices</Text>
-          <Text style={styles.coverSummaryValue}>{invoices.length}</Text>
-        </View>
-        <View style={styles.coverSummaryRow}>
-          <Text style={styles.coverSummaryLabel}>Total Invoiced</Text>
-          <Text style={styles.coverSummaryValue}>{formatCurrency(grandTotal, currency)}</Text>
-        </View>
-        <View style={styles.coverSummaryRow}>
-          <Text style={styles.coverSummaryLabel}>Total Paid</Text>
-          <Text style={styles.coverSummaryValue}>{formatCurrency(totalPaid, currency)}</Text>
-        </View>
-        <View style={styles.coverSummaryRow}>
-          <Text style={styles.coverSummaryLabel}>Outstanding</Text>
-          <Text style={styles.coverSummaryValue}>{formatCurrency(grandTotal - totalPaid, currency)}</Text>
-        </View>
-
-        <View style={styles.coverDivider} />
-
-        {/* Invoice index */}
-        {invoices.map((inv) => (
-          <View key={inv.id} style={styles.coverSummaryRow}>
-            <Text style={styles.coverSummaryLabel}>{inv.invoice_number} — {inv.issued_date}</Text>
-            <Text style={styles.coverSummaryValue}>
-              {formatCurrency(invoiceTotal(inv.line_items ?? []), inv.currency)}
-            </Text>
-          </View>
-        ))}
-      </Page>
-
-      {/* One page per invoice */}
-      {invoices.map((invoice) => {
-        const total = invoiceTotal(invoice.line_items ?? []);
-        return (
-          <Page key={invoice.id} size="A4" style={styles.page}>
-            <View style={styles.header}>
-              <View>
-                <Text style={styles.businessName}>{settings.business_name || "Your Business"}</Text>
-                {settings.business_address ? (
-                  <Text style={styles.businessDetail}>{settings.business_address}</Text>
-                ) : null}
-                {settings.business_email ? (
-                  <Text style={styles.businessDetail}>{settings.business_email}</Text>
-                ) : null}
-              </View>
-              <View>
-                <Text style={styles.invoiceTitle}>INVOICE</Text>
-                <Text style={styles.invoiceMeta}>
-                  {invoice.invoice_number}{"\n"}
-                  Issued: {invoice.issued_date}{"\n"}
-                  {invoice.due_date ? `Due: ${invoice.due_date}\n` : ""}
-                </Text>
-                <View style={styles.statusBadge}>
-                  <Text style={styles.statusText}>{invoice.status}</Text>
-                </View>
-              </View>
-            </View>
-
-            <Text style={styles.sectionTitle}>Items</Text>
-            <View style={styles.tableHeader}>
-              <Text style={[styles.colDesc, styles.headerText]}>Description</Text>
-              <Text style={[styles.colHours, styles.headerText]}>Hours</Text>
-              <Text style={[styles.colPrice, styles.headerText]}>Unit Price</Text>
-              <Text style={[styles.colSubtotal, styles.headerText]}>Subtotal</Text>
-            </View>
-            {(invoice.line_items ?? []).map((item) => (
-              <View key={item.id} style={styles.tableRow}>
-                <Text style={styles.colDesc}>{item.description}</Text>
-                <Text style={styles.colHours}>{item.quantity}</Text>
-                <Text style={styles.colPrice}>{formatCurrency(item.unit_price, invoice.currency)}</Text>
-                <Text style={styles.colSubtotal}>
-                  {formatCurrency(item.quantity * item.unit_price, invoice.currency)}
-                </Text>
-              </View>
-            ))}
-            <View style={styles.totalRow}>
-              <Text style={styles.totalLabel}>Total</Text>
-              <Text style={styles.totalValue}>{formatCurrency(total, invoice.currency)}</Text>
-            </View>
-
-            {invoice.notes ? (
-              <Text style={styles.notes}>{invoice.notes}</Text>
+      <Page size="A4" style={styles.page}>
+        {/* Header */}
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.businessName}>{settings.business_name || "Your Business"}</Text>
+            {settings.business_address ? (
+              <Text style={styles.businessDetail}>{settings.business_address}</Text>
             ) : null}
+            {settings.business_email ? (
+              <Text style={styles.businessDetail}>{settings.business_email}</Text>
+            ) : null}
+          </View>
+          <View>
+            <Text style={styles.groupName}>{group.name}</Text>
+            <Text style={styles.groupSub}>Invoice Summary · {invoices.length} invoice{invoices.length !== 1 ? "s" : ""}</Text>
+          </View>
+        </View>
 
-            <View style={styles.footer}>
-              <Text style={styles.footerText}>{group.name}</Text>
-              <Text style={styles.footerText}>Invoice {invoice.invoice_number}</Text>
+        <View style={styles.divider} />
+
+        {/* Quick-stats bar */}
+        <View style={styles.summaryBar}>
+          <View style={styles.summaryItem}>
+            <Text style={styles.summaryLabel}>Total Invoiced</Text>
+            <Text style={styles.summaryValue}>{formatCurrency(grandTotal, currency)}</Text>
+          </View>
+          <View style={styles.summaryItem}>
+            <Text style={styles.summaryLabel}>Paid</Text>
+            <Text style={styles.summaryValue}>{formatCurrency(totalPaid, currency)}</Text>
+          </View>
+          <View style={styles.summaryItem}>
+            <Text style={styles.summaryLabel}>Outstanding</Text>
+            <Text style={styles.summaryValue}>{formatCurrency(grandTotal - totalPaid, currency)}</Text>
+          </View>
+        </View>
+
+        {/* Column headers */}
+        <View style={styles.tableHeader}>
+          <Text style={[styles.colDesc, styles.headerText]}>Description</Text>
+          <Text style={[styles.colHours, styles.headerText]}>Hours</Text>
+          <Text style={[styles.colPrice, styles.headerText]}>Unit Price</Text>
+          <Text style={[styles.colSubtotal, styles.headerText]}>Subtotal</Text>
+        </View>
+
+        {/* One section per invoice */}
+        {invoices.map((invoice) => {
+          const total = invoiceTotal(invoice.line_items ?? []);
+          return (
+            <View key={invoice.id}>
+              {/* Invoice sub-header */}
+              <View style={styles.invoiceGroupHeader}>
+                <Text style={styles.invoiceGroupLabel}>
+                  {invoice.invoice_number}  ·  {invoice.status.toUpperCase()}
+                </Text>
+                <Text style={styles.invoiceGroupMeta}>
+                  Issued {invoice.issued_date}{invoice.due_date ? `  ·  Due ${invoice.due_date}` : ""}
+                </Text>
+              </View>
+
+              {/* Line items */}
+              {(invoice.line_items ?? []).map((item) => (
+                <View key={item.id} style={styles.tableRow}>
+                  <Text style={styles.colDesc}>{item.description}</Text>
+                  <Text style={styles.colHours}>{item.quantity}</Text>
+                  <Text style={styles.colPrice}>{formatCurrency(item.unit_price, invoice.currency)}</Text>
+                  <Text style={styles.colSubtotal}>
+                    {formatCurrency(item.quantity * item.unit_price, invoice.currency)}
+                  </Text>
+                </View>
+              ))}
+
+              {/* Per-invoice total */}
+              <View style={styles.invoiceTotalRow}>
+                <Text style={styles.invoiceTotalLabel}>Invoice Total</Text>
+                <Text style={styles.invoiceTotalValue}>{formatCurrency(total, invoice.currency)}</Text>
+              </View>
             </View>
-          </Page>
-        );
-      })}
+          );
+        })}
+
+        {/* Grand total */}
+        <View style={styles.grandTotalRow}>
+          <Text style={styles.grandTotalLabel}>Grand Total</Text>
+          <Text style={styles.grandTotalValue}>{formatCurrency(grandTotal, currency)}</Text>
+        </View>
+
+        {/* Footer */}
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>{group.name}</Text>
+          <Text style={styles.footerText}>{settings.business_name || ""}</Text>
+        </View>
+      </Page>
     </Document>
   );
 }
