@@ -3,13 +3,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { formatCurrency } from "@/lib/types";
-import type { Invoice, InvoiceGroup, InvoiceStatus, Settings } from "@/lib/types";
+import type { Invoice, InvoiceGroup, InvoiceStatus } from "@/lib/types";
 import StatusBadge from "@/components/StatusBadge";
 import { Plus, ArrowLeft, FileDown } from "lucide-react";
-
-const GroupPDF = dynamic(() => import("@/components/GroupPDF"), { ssr: false });
 
 const STATUS_FILTERS: { label: string; value: InvoiceStatus | "all" }[] = [
   { label: "All", value: "all" },
@@ -24,24 +21,13 @@ export default function GroupDetailPage() {
   const router = useRouter();
   const [group, setGroup] = useState<InvoiceGroup | null>(null);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
-  const [settings, setSettings] = useState<Settings | null>(null);
   const [filter, setFilter] = useState<InvoiceStatus | "all">("all");
-  const [showPDF, setShowPDF] = useState(false);
-  const [pdfInvoices, setPdfInvoices] = useState<Invoice[]>([]);
 
   useEffect(() => {
     fetch(`/api/groups/${id}`).then((r) => r.json()).then(setGroup);
     fetch(`/api/invoices?group_id=${id}`).then((r) => r.json()).then(setInvoices);
-    fetch("/api/settings").then((r) => r.json()).then(setSettings);
   }, [id]);
 
-  async function handleExportGroup() {
-    // Fetch invoices with full line items for PDF generation
-    const res = await fetch(`/api/invoices?group_id=${id}&include_items=true`);
-    const full = await res.json();
-    setPdfInvoices(full);
-    setShowPDF(true);
-  }
 
   const filtered = filter === "all" ? invoices : invoices.filter((i) => i.status === filter);
 
@@ -59,12 +45,15 @@ export default function GroupDetailPage() {
           {group?.description && <p className="text-gray-500 text-sm">{group.description}</p>}
         </div>
         <div className="flex items-center gap-2">
-          {invoices.length > 0 && (
+          {group && invoices.length > 0 && (
             <button
-              onClick={handleExportGroup}
+              onClick={() => {
+                const filename = encodeURIComponent(`${group.name.replace(/\s+/g, "-")}.pdf`);
+                window.open(`/api/groups/${id}/pdf/${filename}`, "_blank");
+              }}
               className="flex items-center gap-2 border border-gray-300 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
             >
-              <FileDown size={15} /> {showPDF ? "Refresh PDF" : "Export Group PDF"}
+              <FileDown size={15} /> Export Group PDF
             </button>
           )}
           <Link
@@ -143,13 +132,6 @@ export default function GroupDetailPage() {
         </div>
       )}
 
-      {/* Group PDF export */}
-      {showPDF && group && settings && pdfInvoices.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h2 className="font-semibold text-gray-700 mb-4">Group PDF</h2>
-          <GroupPDF group={group} invoices={pdfInvoices} settings={settings} />
-        </div>
-      )}
     </div>
   );
 }

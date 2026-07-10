@@ -1,13 +1,9 @@
-"use client";
-
 import {
   Document,
   Page,
   Text,
   View,
   StyleSheet,
-  PDFDownloadLink,
-  PDFViewer,
 } from "@react-pdf/renderer";
 import type { Invoice, Settings } from "@/lib/types";
 import { formatCurrency, invoiceTotal } from "@/lib/types";
@@ -135,7 +131,7 @@ const styles = StyleSheet.create({
   },
 });
 
-function InvoiceDocument({ invoice, settings }: { invoice: Invoice; settings: Settings }) {
+export function InvoiceDocument({ invoice, settings }: { invoice: Invoice; settings: Settings }) {
   const total = invoiceTotal(invoice.line_items ?? []);
 
   return (
@@ -210,28 +206,3 @@ function InvoiceDocument({ invoice, settings }: { invoice: Invoice; settings: Se
   );
 }
 
-export default function InvoicePDF({
-  invoice,
-  settings,
-}: {
-  invoice: Invoice;
-  settings: Settings;
-}) {
-  const fileName = `${invoice.invoice_number}.pdf`;
-
-  return (
-    <div className="space-y-4">
-      <PDFDownloadLink
-        document={<InvoiceDocument invoice={invoice} settings={settings} />}
-        fileName={fileName}
-        className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-      >
-        Download PDF
-      </PDFDownloadLink>
-
-      <PDFViewer width="100%" height={600} className="rounded-lg border border-gray-200">
-        <InvoiceDocument invoice={invoice} settings={settings} />
-      </PDFViewer>
-    </div>
-  );
-}

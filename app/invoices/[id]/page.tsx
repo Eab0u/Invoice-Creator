@@ -3,13 +3,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import dynamic from "next/dynamic";
-import type { Invoice, InvoiceStatus, Settings } from "@/lib/types";
+import type { Invoice, InvoiceStatus } from "@/lib/types";
 import { formatCurrency, invoiceTotal } from "@/lib/types";
 import StatusBadge from "@/components/StatusBadge";
 import { ArrowLeft, Pencil, Trash2, FileDown } from "lucide-react";
-
-const InvoicePDF = dynamic(() => import("@/components/InvoicePDF"), { ssr: false });
 
 const STATUSES: InvoiceStatus[] = ["draft", "sent", "paid", "void"];
 
@@ -17,12 +14,9 @@ export default function InvoiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const [invoice, setInvoice] = useState<Invoice | null>(null);
-  const [settings, setSettings] = useState<Settings | null>(null);
-  const [showPDF, setShowPDF] = useState(false);
 
   useEffect(() => {
     fetch(`/api/invoices/${id}`).then((r) => r.json()).then(setInvoice);
-    fetch("/api/settings").then((r) => r.json()).then(setSettings);
   }, [id]);
 
   async function handleStatusChange(newStatus: InvoiceStatus) {
@@ -57,10 +51,14 @@ export default function InvoiceDetailPage() {
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={() => setShowPDF((v) => !v)}
+            onClick={() => {
+              const prefix = invoice.group_name ? `${invoice.group_name.replace(/\s+/g, "-")}-` : "";
+              const filename = encodeURIComponent(`${prefix}${invoice.invoice_number}.pdf`);
+              window.open(`/api/invoices/${id}/pdf/${filename}`, "_blank");
+            }}
             className="flex items-center gap-2 border border-gray-300 px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
           >
-            <FileDown size={15} /> {showPDF ? "Hide PDF" : "Export PDF"}
+            <FileDown size={15} /> Export PDF
           </button>
           <Link
             href={`/invoices/${id}/edit`}
@@ -152,13 +150,6 @@ export default function InvoiceDetailPage() {
         </table>
       </div>
 
-      {/* PDF Preview */}
-      {showPDF && settings && (
-        <div className="bg-white rounded-xl border border-gray-200 p-6">
-          <h2 className="font-semibold text-gray-700 mb-4">PDF Preview</h2>
-          <InvoicePDF invoice={invoice} settings={settings} />
-        </div>
-      )}
     </div>
   );
 }

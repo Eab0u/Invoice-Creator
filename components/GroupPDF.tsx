@@ -1,13 +1,9 @@
-"use client";
-
 import {
   Document,
   Page,
   Text,
   View,
   StyleSheet,
-  PDFDownloadLink,
-  PDFViewer,
 } from "@react-pdf/renderer";
 import type { Invoice, InvoiceGroup, Settings } from "@/lib/types";
 import { formatCurrency, invoiceTotal } from "@/lib/types";
@@ -170,7 +166,7 @@ const styles = StyleSheet.create({
   },
 });
 
-function GroupDocument({
+export function GroupDocument({
   group,
   invoices,
   settings,
@@ -283,30 +279,3 @@ function GroupDocument({
   );
 }
 
-export default function GroupPDF({
-  group,
-  invoices,
-  settings,
-}: {
-  group: InvoiceGroup;
-  invoices: Invoice[];
-  settings: Settings;
-}) {
-  const fileName = `${group.name.replace(/\s+/g, "-")}-invoices.pdf`;
-
-  return (
-    <div className="space-y-4">
-      <PDFDownloadLink
-        document={<GroupDocument group={group} invoices={invoices} settings={settings} />}
-        fileName={fileName}
-        className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
-      >
-        Download Group PDF
-      </PDFDownloadLink>
-
-      <PDFViewer width="100%" height={700} className="rounded-lg border border-gray-200">
-        <GroupDocument group={group} invoices={invoices} settings={settings} />
-      </PDFViewer>
-    </div>
-  );
-}
